@@ -828,7 +828,9 @@ def pag_contenido(slug, color, pill, bloques, fotos, nro, ban_ext):
             # Las fotos alternan de lado y se solapan un poco, como la cadena del
             # original; las píldoras van SIEMPRE montadas sobre la esquina inferior
             # izquierda de la foto, nunca colgando abajo.
-            lado = "der" if k % 2 else "izq"
+            # Con dos círculos de proteína (van a la derecha) las píldoras quedan siempre a la
+            # izquierda: del otro lado las tapaban (Premium, hoja de perros, SEM-1141).
+            lado = "der" if k % 2 and len(f.get("prots") or ()) < 2 else "izq"
             if slug in GRANEL:
                 # sólo se muestra entera adentro del círculo si es un recorte de
                 # verdad; una toma llena el círculo (cover), como en el PDF
