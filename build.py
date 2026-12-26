@@ -454,6 +454,8 @@ COL_H = TABLA_Y1 - TABLA_Y0
 # Una foto por familia, así que el tope es cuántas MARCAS distintas se muestran.
 # En el PDF van de 1 a 9 según el tamaño de las fotos; el alto lo resuelve entran().
 TOPE_TARJETAS = 5
+# Gatos lleva 6: con Gran Persa hay seis marcas en una hoja y Rosco se quedaba sin foto (SEM-1141).
+TOPE_SECCION = {"gatos": 6}
 MAX_PILDORAS = 4      # el original nunca lista más de 4 variedades por foto
 # Secciones donde cada producto se muestra con SU foto en vez de agrupar la familia:
 # son surtidos donde la gracia es justamente ver cada variedad (Mati, 12/08).
@@ -501,7 +503,7 @@ def alto_foto(fn, tope=300, pills=1, redonda=False):
     return alto_imagen(fn, tope, redonda) + GAP_FOTO
 
 
-def entran(fotos, reservado=0, granel=False):
+def entran(fotos, reservado=0, granel=False, tope_n=TOPE_TARJETAS):
     """Arma la columna: las fotos lo más grandes posible sin pasarse de largo.
 
     Busca el tope de alto más grande con el que TODAS entren (búsqueda binaria, no
@@ -534,7 +536,7 @@ def entran(fotos, reservado=0, granel=False):
                 hi = mid
         return fs, lo, libre0 - total(fs, lo)
 
-    n = min(len(fotos), TOPE_TARJETAS)
+    n = min(len(fotos), tope_n)
     mejor = None
     while n > 0 and mejor is None:
         mejor = ajustar(fotos[:n])
@@ -797,7 +799,8 @@ def pag_contenido(slug, color, pill, bloques, fotos, nro, ban_ext):
         tarjetas.append(f'<figure class="logo-marca"><img src="assets/{logo}" alt=""></figure>')
     if fotos:
         reserva_logo = 118 if logo else 0
-        elegidas, tope, sobra = entran(fotos, reserva_logo, slug in GRANEL)
+        elegidas, tope, sobra = entran(fotos, reserva_logo, slug in GRANEL,
+                                       TOPE_SECCION.get(slug, TOPE_TARJETAS))
         # Dos maneras de resolver una página floja, las dos del PDF: llenar la columna
         # con fotos prestadas de la misma sección, o mostrar sólo las propias sobre una
         # foto de fondo de columna entera. Se elige la del fondo sólo si de verdad
@@ -807,7 +810,8 @@ def pag_contenido(slug, color, pill, bloques, fotos, nro, ban_ext):
             # sobre el fondo sólo van productos recortados: los que traen su fondo de
             # estudio se ven como un rectángulo pegoteado, que es lo que el PDF no hace
             limpias = [f for f in propias if recortada(f["img"]) or slug in GRANEL]
-            alt = entran(limpias, reserva_logo, slug in GRANEL) if limpias else None
+            alt = entran(limpias, reserva_logo, slug in GRANEL,
+                                       TOPE_SECCION.get(slug, TOPE_TARJETAS)) if limpias else None
             if alt and alt[2] >= ALTO_AMBIENTE_MIN:
                 elegidas, tope, sobra = alt
             else:
