@@ -1727,5 +1727,40 @@
   "nombre_web": "GANDUM GATO X 10 KG",
   "score": 1.0,
   "local": "productos/gandum-gato.webp"
+ },
+ "ALIMENTO PARA PERROS|291|GRAN PASTOR ADULTO X 21 KG": {
+  "img": "/images/wp/gran-pastor-criadores-21-kg.jpg",
+  "slug": "gran-pastor-criadores-21-kg",
+  "nombre_web": "Gran Pastor Criadores x 21 kg",
+  "score": 1.0,
+  "local": "productos/291.webp"
+ },
+ "ALIMENTO PARA PERROS|292|GRAN PASTOR RAZA PEQUEÑA X 15 KG": {
+  "img": "/images/wp/gran-pastor-adultos-razas-pequenas-15-kg.jpg",
+  "slug": "gran-pastor-adultos-razas-pequenas-15-kg",
+  "nombre_web": "Gran Pastor Adultos Razas Pequeñas x 15 kg",
+  "score": 1.0,
+  "local": "productos/292.webp"
+ },
+ "ALIMENTO PARA PERROS|293|GRAN PASTOR CACHORRO X 10 KG": {
+  "img": "/images/wp/gran-pastor-cachorros-10-kg.jpg",
+  "slug": "gran-pastor-cachorros-10-kg",
+  "nombre_web": "Gran Pastor Cachorros x 10 kg",
+  "score": 1.0,
+  "local": "productos/293.webp"
+ },
+ "ALIMENTO PARA GATOS|294|GRAN PERSA GATO X 10 KG": {
+  "img": "/images/wp/gran-persa-gatos-adultos-10-kg.jpg",
+  "slug": "gran-persa-gatos-adultos-10-kg",
+  "nombre_web": "Gran Persa Gatos Adultos x 10 kg",
+  "score": 1.0,
+  "local": "productos/294.webp"
+ },
+ "ALIMENTO PARA GATOS|295|GRAN PERSA GATO URINARY X 10 KG": {
+  "img": "/images/wp/gran-persa-gatos-adultos-urinary.jpg",
+  "slug": "gran-persa-gatos-adultos-urinary",
+  "nombre_web": "Gran Persa Gatos Adultos Urinary",
+  "score": 1.0,
+  "local": "productos/295.webp"
  }
 }
