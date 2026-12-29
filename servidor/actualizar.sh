@@ -30,8 +30,8 @@ no_publico() {
 }
 
 echo "=== $(date '+%F %T') ==="
-git -C "$GEN" pull -q --ff-only
-git -C "$WEB" pull -q --ff-only
+git -C "$GEN" pull -q --ff-only || no_publico "No se pudo traer el generador de GitHub"
+git -C "$WEB" pull -q --ff-only || no_publico "No se pudo traer la web de GitHub"
 
 cd "$GEN"
 if ! "$BASE/.venv/bin/python" build.py > "$BASE/logs/ultimo_build.log" 2>&1; then
@@ -57,5 +57,9 @@ cp index.html "$DESTINO"
 cd "$WEB"
 git add public/catalogo/index.html
 git commit -q -m "catalogo: actualización automática desde la lista de precios ($N productos)"
-git push -q origin HEAD:master
+if ! git push -q origin HEAD:master; then
+  # Se deshace sólo este commit: si queda, mañana la comparación da «sin cambios» y no se vuelve a intentar.
+  git reset -q --hard HEAD~1
+  no_publico "Falló la subida a GitHub"
+fi
 echo "publicado: $(git log --oneline -1)"
