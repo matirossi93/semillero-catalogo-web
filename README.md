@@ -81,6 +81,11 @@ que si el Sheet no responde deja el catálogo anterior en vez de publicar uno va
 
 Para volver al catálogo previo al marco web, ver `_backup/LEEME.md` (tag `pre-buscador`).
 
+**29/12/2026.** El cron corre en Hostinger; `servidor/actualizar.sh` es la copia versionada de `/opt/catalogo/actualizar.sh`.
+Para que la planilla mayorista pueda estar cerrada, el generador se identifica con la cuenta de servicio:
+`/opt/catalogo/google_sa.json` (root, 600) y `PyJWT[crypto]` en `/opt/catalogo/.venv`. Sin ese archivo baja por el
+enlace, como antes. Si no se puede leer, no publica (queda el catálogo anterior) y avisa a Mati por Telegram.
+
 ## Integrado con
 
 - **Amira**: el SOUL tiene la regla del catálogo (bloque de links, línea ~277). Cuando

@@ -11,12 +11,15 @@ consume la app precios.semilleroelmanantial.com.ar).
     python build.py            # baja el sheet y genera index.html
     python build.py --cache    # usa mayorista.csv local (sin red)
 """
-import csv, hashlib, io, json, os, re, sys, unicodedata, urllib.parse, urllib.request
+import csv, hashlib, io, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 from datetime import date
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 SHEET_CSV = ("https://docs.google.com/spreadsheets/d/"
              "17iVa59vBeEt3UF3mMdt1ztLXqDL5L2hNylnnJ8p4RQU/export?format=csv&gid=1909734028")
+# Cuenta de servicio de Google (sólo lectura): con ella la planilla puede estar cerrada. Sin el archivo se baja por el
+# enlace, que sólo anda mientras la planilla siga abierta.
+SA_FILE = os.environ.get("GOOGLE_SA_FILE", "/opt/catalogo/google_sa.json")
 URL_PRECIOS = "https://precios.semilleroelmanantial.com.ar"
 URL_WEB = "https://www.semilleroelmanantial.com.ar"
 
@@ -68,12 +71,35 @@ def txt_sobre(hexcol):
 
 
 # ---------------------------------------------------------------- datos
+def token_google():
+    """Token de la cuenta de servicio, o None si no está el archivo. Necesita PyJWT[crypto] (sólo en ese caso)."""
+    if not os.path.exists(SA_FILE):
+        return None
+    import jwt
+    with open(SA_FILE) as f:
+        sa = json.load(f)
+    ahora, url = int(time.time()), "https://oauth2.googleapis.com/token"
+    # Tiene que ser el permiso de Drive: con spreadsheets.readonly una planilla cerrada da 401.
+    firma = jwt.encode({"iss": sa["client_email"], "scope": "https://www.googleapis.com/auth/drive.readonly",
+                        "aud": url, "iat": ahora, "exp": ahora + 3600}, sa["private_key"], algorithm="RS256")
+    datos = urllib.parse.urlencode({"grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer", "assertion": firma})
+    return json.load(urllib.request.urlopen(url, datos.encode(), timeout=30))["access_token"]
+
+
 def bajar_csv(usar_cache=False):
     cache = os.path.join(BASE, "mayorista.csv")
     if usar_cache and os.path.exists(cache):
         return open(cache, "rb").read().decode("utf-8")
     req = urllib.request.Request(SHEET_CSV, headers={"User-Agent": "catalogo-semillero/1.0"})
-    data = urllib.request.urlopen(req, timeout=60).read()
+    token = token_google()
+    if token:
+        # «unredirected»: el token va a Google y no se reenvía al dominio de la descarga.
+        req.add_unredirected_header("Authorization", "Bearer " + token)
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        # A veces Google contesta 200 con la pantalla de login en vez de un 401.
+        if "text/html" in resp.headers.get("content-type", "").lower():
+            sys.exit("Google devolvió la pantalla de login: la planilla está cerrada y no hay acceso")
+        data = resp.read()
     open(cache, "wb").write(data)
     return data.decode("utf-8")
 
