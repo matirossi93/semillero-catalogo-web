@@ -1769,5 +1769,54 @@
   "nombre_web": "Gran Persa Gatos Adultos Urinary",
   "score": 1.0,
   "local": "productos/295.webp"
+ },
+ "ALIMENTO PARA PERROS|297|AGILITY ADULTOS X 20KG": {
+  "img": "/images/wp/agility-adultos-20-kg.jpg",
+  "slug": "agility-adultos-20-kg",
+  "nombre_web": "Agility Adultos x 20 kg",
+  "score": 1.0,
+  "local": "productos/297.webp"
+ },
+ "ALIMENTO PARA PERROS|296|AGILITY ADULTO RP X 9 KG": {
+  "img": "/images/wp/agility-adultos-raza-pequena-9-kg.jpg",
+  "slug": "agility-adultos-raza-pequena-9-kg",
+  "nombre_web": "Agility Adultos Raza Pequeña x 9 kg",
+  "score": 1.0,
+  "local": "productos/296.webp"
+ },
+ "ALIMENTO PARA PERROS|298|AGILITY CACHORRO X 20KG": {
+  "img": "/images/wp/agility-cachorros-20-kg.jpg",
+  "slug": "agility-cachorros-20-kg",
+  "nombre_web": "Agility Cachorros x 20 kg",
+  "score": 1.0,
+  "local": "productos/298.webp"
+ },
+ "ALIMENTO PARA GATOS|299|AGILITY CATS ADULTOS X 10KG": {
+  "img": "/images/wp/agility-cats-adultos-10-kg.jpg",
+  "slug": "agility-cats-adultos-10-kg",
+  "nombre_web": "Agility Cats Adultos x 10 kg",
+  "score": 1.0,
+  "local": "productos/299.webp"
+ },
+ "ALIMENTO PARA GATOS|304|AGILITY CATS CONTROL DE PESO X 10KG": {
+  "img": "/images/wp/agility-cats-control-de-peso-10-kg.jpg",
+  "slug": "agility-cats-control-de-peso-10-kg",
+  "nombre_web": "Agility Cats Control de Peso x 10 kg",
+  "score": 1.0,
+  "local": "productos/304.webp"
+ },
+ "ALIMENTO PARA GATOS|305|AGILITY GATITO X 10KG": {
+  "img": "/images/wp/agility-cats-kitten-10-kg.jpg",
+  "slug": "agility-cats-kitten-10-kg",
+  "nombre_web": "Agility Cats Kitten (gatitos) x 10 kg",
+  "score": 1.0,
+  "local": "productos/305.webp"
+ },
+ "ALIMENTO PARA GATOS|306|AGILITY CATS URINARY X 10KG": {
+  "img": "/images/wp/agility-cats-urinary-10-kg.jpg",
+  "slug": "agility-cats-urinary-10-kg",
+  "nombre_web": "Agility Cats Urinary x 10 kg",
+  "score": 1.0,
+  "local": "productos/306.webp"
  }
 }
